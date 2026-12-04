@@ -1,0 +1,14 @@
+{
+  "name": "kyk-links-plugin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude plugin: KYK.it short links, click analytics and dynamic QR codes",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node tests/qr.test.js",
+    "release": "node scripts/release.js"
+  }
+}

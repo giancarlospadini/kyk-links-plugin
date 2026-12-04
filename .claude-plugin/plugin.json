@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "kyk-links",
+  "displayName": "KYK.it Short Links & Dynamic QR",
+  "version": "1.0.0",
+  "description": "Create KYK.it short links, read click analytics, and generate dynamic QR codes you can retarget after printing.",
+  "author": {
+    "name": "Giancarlo Spadini",
+    "url": "https://kyk.it"
+  },
+  "homepage": "https://kyk.it",
+  "repository": "https://github.com/giancarlospadini/kyk-links-plugin",
+  "license": "MIT",
+  "keywords": ["url-shortener", "qr-code", "short-links", "analytics", "marketing", "kyk"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://kyk.it/docs.html",
+  "supportUrl": "https://kyk.it/why-kyk.html",
+  "privacyPolicyUrl": "https://kyk.it/privacy-policy.html",
+  "termsOfServiceUrl": "https://kyk.it/terms-of-service.html",
+  "network": {
+    "hosts": ["kyk.it", "www.kyk.it"]
+  },
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "KYK.it API token",
+      "description": "Free from your KYK.it dashboard: Settings -> API token. Needed for every action except local QR generation.",
+      "sensitive": true,
+      "required": false
+    },
+    "api_base_url": {
+      "type": "string",
+      "title": "API base URL",
+      "description": "Only change this if you run a self-hosted KYK instance.",
+      "default": "https://www.kyk.it/api/v1",
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "kyk": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.js"],
+      "env": {
+        "KYK_API_TOKEN": "${user_config.api_token}",
+        "KYK_API_BASE_URL": "${user_config.api_base_url}"
+      }
+    }
+  }
+}
