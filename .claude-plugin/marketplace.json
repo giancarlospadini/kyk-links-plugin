@@ -1,0 +1,17 @@
+{
+  "name": "kyk",
+  "description": "Plugins for KYK.it — short links, dynamic QR codes and click analytics.",
+  "owner": {
+    "name": "Giancarlo Spadini",
+    "url": "https://kyk.it"
+  },
+  "plugins": [
+    {
+      "name": "kyk-links",
+      "source": "./",
+      "category": "productivity",
+      "tags": ["url-shortener", "qr-code", "analytics", "marketing"],
+      "description": "Create KYK.it short links, read click analytics, and generate dynamic QR codes you can retarget after printing."
+    }
+  ]
+}
