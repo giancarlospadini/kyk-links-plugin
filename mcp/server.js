@@ -192,9 +192,12 @@ function pickLink(payload) {
 
 function shortUrlOf(link) {
     if (!link) return null;
-    if (link.short_url) return link.short_url;
-    if (link.full_url) return link.full_url;
-    if (link.short_code) return `${client.siteOrigin}/${link.short_code}`;
+    // The API returns short_url absolute on create but relative ("/abc123") when listing.
+    const absolute = (value) =>
+        /^https?:\/\//i.test(value) ? value : `${client.siteOrigin}/${String(value).replace(/^\/+/, '')}`;
+    if (link.short_url) return absolute(link.short_url);
+    if (link.full_url) return absolute(link.full_url);
+    if (link.short_code) return absolute(link.short_code);
     return null;
 }
 

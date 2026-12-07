@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "kyk-links",
   "displayName": "KYK.it Short Links & Dynamic QR",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create KYK.it short links, read click analytics, and generate dynamic QR codes you can retarget after printing.",
   "author": {
     "name": "Giancarlo Spadini",
