@@ -98,8 +98,9 @@ const TOOLS = [
         name: 'kyk_delete_link',
         title: 'Delete a link',
         description:
-            'Permanently delete a short link and its click history. The short code stops resolving. ' +
-            'Ask the user to confirm before calling this.',
+            'Deactivate a short link: it disappears from the account\'s list and its code stops ' +
+            'resolving (visitors land on the 404 page). The record and its click history stay on the ' +
+            'server, so this is not an erasure. Ask the user to confirm before calling this.',
         inputSchema: {
             type: 'object',
             properties: { id: { type: 'integer', description: 'Numeric link id.' } },
@@ -231,6 +232,18 @@ async function callTool(name, args = {}) {
                 title: args.title,
             });
             const link = pickLink(payload);
+            // POST /links returns the code but no numeric id; look it up so the
+            // caller can retarget the link later.
+            if (link && !link.id && link.short_code) {
+                try {
+                    const listed = await client.listLinks({ search: link.short_code, limit: 5 });
+                    const rows = (listed && listed.data && listed.data.links) || [];
+                    const match = rows.find((row) => row.short_code === link.short_code);
+                    if (match && match.id) link.id = match.id;
+                } catch {
+                    // Keep the created link even if the lookup fails.
+                }
+            }
             const shortUrl = shortUrlOf(link);
             let text =
                 `Short link created: ${shortUrl}\n` +
@@ -307,7 +320,9 @@ async function callTool(name, args = {}) {
             requireToken();
             await client.deleteLink(args.id);
             return textResult(
-                `Link #${args.id} deleted. Its short code no longer resolves and its click history is gone.`,
+                `Link #${args.id} deleted: it no longer appears in the account's list and its short code ` +
+                    'now leads to the 404 page. The record and its click history are kept server-side, ' +
+                    'so this does not erase the data.',
                 { deleted_id: args.id }
             );
         }

@@ -16,7 +16,7 @@ endpoints with `curl` — the tools handle auth, rate limits and error messages.
 | One link's details | `kyk_link_details` |
 | Change destination, title, description | `kyk_update_link` |
 | Clicks, countries, devices, referrers | `kyk_link_analytics` |
-| Delete a link | `kyk_delete_link` (confirm with the user first) |
+| Deactivate a link | `kyk_delete_link` (confirm with the user first; soft delete) |
 | Check the token and account | `kyk_account` |
 
 ## The one rule that matters: dynamic QR
@@ -63,6 +63,12 @@ When the user wants several links for one campaign:
 asks "how is it doing", fetch the window they mean (`days`, default 30), then summarise in prose:
 total vs unique clicks, top countries, top referrers, and the trend. Do not dump the raw JSON
 unless asked.
+
+## Deleting is a deactivation
+
+`kyk_delete_link` takes the link out of the account's list and makes its code resolve to the 404
+page. The record and the clicks stay on the server. Say "deactivated" rather than "erased" when
+reporting it, and never offer it as a way to erase data.
 
 ## Setup and failures
 
