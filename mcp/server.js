@@ -13,15 +13,17 @@ const qr = require('./qr.js');
 const PROTOCOL_VERSION = '2025-06-18';
 const SERVER_INFO = { name: 'kyk-links', version: '1.0.0' };
 
+// Values come from the plugin's userConfig options, handed over by Claude Code as
+// CLAUDE_PLUGIN_OPTION_<KEY>. Nothing is read from the user's own environment.
 const client = new KykClient({
-    token: process.env.KYK_API_TOKEN || '',
-    baseUrl: process.env.KYK_API_BASE_URL || DEFAULT_BASE_URL,
+    token: process.env.CLAUDE_PLUGIN_OPTION_API_TOKEN || '',
+    baseUrl: process.env.CLAUDE_PLUGIN_OPTION_API_BASE_URL || DEFAULT_BASE_URL,
 });
 
 const NO_TOKEN_HINT =
     'No KYK.it API token configured. Create a free account at https://kyk.it/dashboard/register.html, ' +
     'open Dashboard → Settings → API token, then set it in the plugin configuration ' +
-    '(or the KYK_API_TOKEN environment variable).';
+    'in Claude Code: /plugin configure kyk-links@kyk.';
 
 // ------------------------------------------------------------------- tools ----
 

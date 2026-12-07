@@ -90,7 +90,7 @@ own token. QR rendering is entirely local. See the
 `marketplace.json` and `kyk-links-<version>.zip` in this folder are generated:
 
 ```bash
-npm run release          # or: node scripts/release.js
+node scripts/release.js
 ```
 
 The script rebuilds the archive (excluding itself and `marketplace.json`, so the build is
